@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mustafa - Innovative Front-End Developer | Portfolio</title>
+    <meta name="description" content="Mustafa's unique portfolio showcasing cutting-edge front-end development. 3D interactions, generative art, and smooth animations.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0f172a">
+</head>
+<body class="font-inter bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 text-white overflow-x-hidden">
+
+    <!-- Dark/Light Toggle -->
+    <button id="theme-toggle" class="fixed top-6 right-6 z-50 p-3 bg-slate-800/50 backdrop-blur-md rounded-xl shadow-2xl hover:scale-110 transition-all duration-300 border border-slate-700/50">
+        <span class="sun hidden">☀️</span>
+        <span class="moon">🌙</span>
+    </button>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-40 bg-slate-900/80 backdrop-blur-2xl border-b border-slate-700/50">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#home" class="text-2xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">Mustafa</a>
+            <ul class="nav-menu hidden md:flex space-x-8">
+                <li><a href="#home" class="hover:text-purple-400 transition-colors py-2">Home</a></li>
+                <li><a href="#about" class="hover:text-purple-400 transition-colors py-2">About</a></li>
+                <li><a href="#skills" class="hover:text-purple-400 transition-colors py-2">Skills</a></li>
+                <li><a href="#projects" class="hover:text-purple-400 transition-colors py-2">Projects</a></li>
+                <li><a href="#testimonials" class="hover:text-purple-400 transition-colors py-2">Testimonials</a></li>
+                <li><a href="#contact" class="hover:text-purple-400 transition-colors py-2">Contact</a></li>
+            </ul>
+            <button class="md:hidden">☰</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center relative overflow-hidden pt-20">
+        <canvas id="hero-canvas" class="absolute inset-0 w-full h-full"></canvas>
+        <div class="relative z-10 text-center max-w-4xl mx-auto px-6">
+            <div class="inline-block">
+                <h1 id="typewriter" class="text-6xl md:text-7xl font-bold bg-gradient-to-r from-white to-slate-200 bg-clip-text text-transparent mb-6 leading-tight">Hi, I'm <span class="text-transparent bg-gradient-to-r from-purple-400 via-pink-400 to-orange-400 bg-clip-text">Mustafa</span></h1>
+                <p class="text-xl md:text-2xl text-slate-300 mb-8 max-w-2xl mx-auto">Front-End Developer crafting <span class="text-purple-400 font-semibold">unique digital experiences</span> with cutting-edge animations, 3D & interactivity.</p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="#projects" class="bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white px-10 py-4 rounded-2xl font-semibold text-lg shadow-2xl hover:shadow-purple-500/25 transition-all duration-500 transform hover:-translate-y-1">View My Work</a>
+                    <a href="#contact" class="border-2 border-slate-700/50 hover:border-purple-400 text-white px-10 py-4 rounded-2xl font-semibold text-lg backdrop-blur-sm transition-all duration-500 hover:bg-slate-800/50">Contact Me</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-32 px-6 max-w-7xl mx-auto">
+        <div class="text-center mb-24">
+            <h2 class="text-5xl font-bold bg-gradient-to-r from-white to-slate-300 bg-clip-text text-transparent mb-6">About Me</h2>
+            <p class="text-xl text-slate-400 max-w-2xl mx-auto">Turning complex ideas into intuitive, beautiful interfaces.</p>
+        </div>
+        <div class="grid md:grid-cols-2 gap-16 items-center">
+            <div>
+                <p class="text-lg text-slate-300 mb-8 leading-relaxed">Passionate front-end developer specializing in immersive web experiences. I blend creativity with performance to build portfolios, apps, and sites that captivate users. Always exploring new tech like WebGL, shaders, and AI-generated UIs.</p>
+                <div class="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="text-center p-6 bg-slate-800/50 backdrop-blur-md rounded-2xl border border-slate-700/50 hover:scale-105 transition-all fade-in">
+                        <div class="text-3xl mb-2">🎓</div>
+                        <h3 class="font-semibold mb-1">Self-Taught</h3>
+                        <p class="text-slate-500 text-sm">3+ Years</p>
+                    </div>
+                    <div class="text-center p-6 bg-slate-800/50 backdrop-blur-md rounded-2xl border border-slate-700/50 hover:scale-105 transition-all fade-in">
+                        <div class="text-3xl mb-2">💼</div>
+                        <h3 class="font-semibold mb-1">Projects</h3>
+                        <p class="text-slate-500 text-sm">15+</p>
+                    </div>
+                    <div class="text-center p-6 bg-slate-800/50 backdrop-blur-md rounded-2xl border border-slate-700/50 hover:scale-105 transition-all fade-in">
+                        <div class="text-3xl mb-2">⭐</div>
+                        <h3 class="font-semibold mb-1">GitHub</h3>
+                        <p class="text-slate-500 text-sm">1.2k Stars</p>
+                    </div>
+                    <div class="text-center p-6 bg-slate-800/50 backdrop-blur-md rounded-2xl border border-slate-700/50 hover:scale-105 transition-all fade-in">
+                        <div class="text-3xl mb-2">👥</div>
+                        <h3 class="font-semibold mb-1">Happy Clients</h3>
+                        <p class="text-slate-500 text-sm">20+</p>
+                    </div>
+                </div>
+            </div>
+            <div class="relative">
+                <div class="timeline">
+                    <div class="event">2021: Started coding</div>
+                    <div class="event">2022: First freelance project</div>
+                    <div class="event">2023: Mastered 3D web</div>
+                    <div class="event">2024: Building unique portfolios</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-32 px-6 bg-slate-800/30 backdrop-blur-md max-w-7xl mx-auto">
+        <div class="text-center mb-24">
+            <h2 class="text-5xl font-bold bg-gradient-to-r from-white to-slate-300 bg-clip-text text-transparent mb-6">Skills</h2>
+        </div>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div class="skill-card text-center p-12 bg-slate-800/50 backdrop-blur-md rounded-3xl border border-slate-700/50 hover:scale-105 group transition-all">
+                <div class="text-5xl mb-6 group-hover:rotate-12 transition">⚛️</div>
+                <h3 class="text-2xl font-bold mb-4">React</h3>
+                <div class="w-24 h-24 bg-gradient-radial from-purple-500 to-transparent rounded-full mx-auto mb-4 radial-progress" data-progress="95"></div>
+                <p class="text-slate-400">Advanced</p>
+            </div>
+            <div class="skill-card text-center p-12 bg-slate-800/50 backdrop-blur-md rounded-3xl border border-slate-700/50 hover:scale-105 group transition-all">
+                <div class="text-5xl mb-6 group-hover:rotate-12 transition">⚡</div>
+                <h3 class="text-2xl font-bold mb-4">JavaScript</h3>
+                <div class="w-24 h-24 bg-gradient-radial from-yellow-500 to-transparent rounded-full mx-auto mb-4 radial-progress" data-progress="92"></div>
+                <p class="text-slate-400">Expert</p>
+            </div>
+            <div class="skill-card text-center p-12 bg-slate-800/50 backdrop-blur-md rounded-3xl border border-slate-700/50 hover:scale-105 group transition-all">
+                <div class="text-5xl mb-6 group-hover:rotate-12 transition">🎨</div>
+                <h3 class="text-2xl font-bold mb-4">CSS / Tailwind</h3>
+                <div class="w-24 h-24 bg-gradient-radial from-pink-500 to-transparent rounded-full mx-auto mb-4 radial-progress" data-progress="90"></div>
+                <p class="text-slate-400">Advanced</p>
+            </div>
+            <div class="skill-card text-center p-12 bg-slate-800/50 backdrop-blur-md rounded-3xl border border-slate-700/50 hover:scale-105 group transition-all">
+                <div class="text-5xl mb-6 group-hover:rotate-12 transition">🔮</div>
+                <h3 class="text-2xl font-bold mb-4">Three.js</h3>
+                <div class="w-24 h-24 bg-gradient-radial from-blue-500 to-transparent rounded-full mx-auto mb-4 radial-progress" data-progress="85"></div>
+                <p class="text-slate-400">Proficient</p>
+            </div>
+            <div class="skill-card text-center p-12 bg-slate-800/50 backdrop-blur-md rounded-3xl border border-slate-700/50 hover:scale-105 group transition-all">
+                <div class="text-5xl mb-6 group-hover:rotate-12 transition">✨</div>
+                <h3 class="text-2xl font-bold mb-4">GSAP</h3>
+                <div class="w-24 h-24 bg-gradient-radial from-green-500 to-transparent rounded-full mx-auto mb-4 radial-progress" data-progress="88"></div>
+                <p class="text-slate-400">Advanced</p>
+            </div>
+            <div class="skill-card text-center p-12 bg-slate-800/50 backdrop-blur-md rounded-3xl border border-slate-700/50 hover:scale-105 group transition-all">
+                <div class="text-5xl mb-6 group-hover:rotate-12 transition">⚙️</div>
+                <h3 class="text-2xl font-bold mb-4">Node.js</h3>
+                <div class="w-24 h-24 bg-gradient-radial from-indigo-500 to-transparent rounded-full mx-auto mb-4 radial-progress" data-progress="78"></div>
+                <p class="text-slate-400">Intermediate</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-32 px-6 max-w-7xl mx-auto">
+        <div class="text-center mb-24">
+            <h2 class="text-5xl font-bold bg-gradient-to-r from-white to-slate-300 bg-clip-text text-transparent mb-6">Featured Projects</h2>
+        </div>
+        <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-8">
+            <div class="group project-card bg-slate-800/50 backdrop-blur-md rounded-3xl p-8 border border-slate-700/50 hover:scale-105 hover:-translate-y-4 transition-all overflow-hidden cursor-pointer" data-modal="3D Portfolio">
+                <div class="h-48 bg-gradient-to-br from-purple-500/20 to-pink-500/20 rounded-2xl mb-6 flex items-center justify-center group-hover:scale-110 transition-transform">
+                    <span class="text-2xl opacity-75">3D</span>
+                </div>
+                <h3 class="text-2xl font-bold mb-3">3D Portfolio Showcase</h3>
+                <p class="text-slate-400 mb-6">Advanced WebGL portfolio with shader effects and particle systems.</p>
+                <div class="flex gap-3">
+                    <a href="#" class="flex-1 bg-gradient-to-r from-purple-500 to-pink-500 text-white py-3 px-6 rounded-xl font-semibold text-center hover:scale-105 transition">Live Demo</a>
+                    <a href="#" class="w-12 h-12 bg-slate-700 rounded-xl flex items-center justify-center hover:bg-purple-500 transition">GH</a>
+                </div>
+            </div>
+            <div class="group project-card bg-slate-800/50 backdrop-blur-md rounded-3xl p-8 border border-slate-700/50 hover:scale-105 hover:-translate-y-4 transition-all overflow-hidden cursor-pointer" data-modal="E-Commerce">
+                <div class="h-48 bg-gradient-to-br from-green-500/20 to-blue-500/20 rounded-2xl mb-6 flex items-center justify-center group-hover:scale-110 transition-transform">
+                    <span class="text-2xl opacity-75">🛒</span>
+                </div>
+                <h3 class="text-2xl font-bold mb-3">E-Commerce Dashboard</h3>
+                <p class="text-slate-400 mb-6">Responsive admin panel with charts, real-time data, drag & drop.</p>
+                <div class="flex gap-3">
+                    <a href="#" class="flex-1 bg-gradient-to-r from-green-500 to-blue-500 text-white py-3 px-6 rounded-xl font-semibold text-center hover:scale-105 transition">Live Demo</a>
+                    <a href="#" class="w-12 h-12 bg-slate-700 rounded-xl flex items-center justify-center hover:bg-green-500 transition">GH</a>
+                </div>
+            </div>
+            <div class="group project-card bg-slate-800/50 backdrop-blur-md rounded-3xl p-8 border border-slate-700/50 hover:scale-105 hover:-translate-y-4 transition-all overflow-hidden cursor-pointer" data-modal="Game">
+                <div class="h-48 bg-gradient-to-br from-orange-500/20 to-red-500/20 rounded-2xl mb-6 flex items-center justify-center group-hover:scale-110 transition-transform">
+                    <span class="text-2xl opacity-75">🎮</span>
+                </div>
+                <h3 class="text-2xl font-bold mb-3">WebGL Game Engine</h3>
+                <p class="text-slate-400 mb-6">Custom endless runner with Three.js physics and procedural levels.</p>
+                <div class="flex gap-3">
+                    <a href="#" class="flex-1 bg-gradient-to-r from-orange-500 to-red-500 text-white py-3 px-6 rounded-xl font-semibold text-center hover:scale-105 transition">Live Demo</a>
+                    <a href="#" class="w-12 h-12 bg-slate-700 rounded-xl flex items-center justify-center hover:bg-orange-500 transition">GH</a>
+                </div>
+            </div>
+            <div class="group project-card bg-slate-800/50 backdrop-blur-md rounded-3xl p-8 border border-slate-700/50 hover:scale-105 hover:-translate-y-4 transition-all overflow-hidden cursor-pointer" data-modal="Landing">
+                <div class="h-48 bg-gradient-to-br from-indigo-500/20 to-purple-500/20 rounded-2xl mb-6 flex items-center justify-center group-hover:scale-110 transition-transform">
+                    <span class="text-2xl opacity-75">🚀</span>
+                </div>
+                <h3 class="text-2xl font-bold mb-3">SaaS Landing Page</h3>
+                <p class="text-slate-400 mb-6">Multi-step animations, parallax scrolling, conversion optimized.</p>
+                <div class="flex gap-3">
+                    <a href="#" class="flex-1 bg-gradient-to-r from-indigo-500 to-purple-500 text-white py-3 px-6 rounded-xl font-semibold text-center hover:scale-105 transition">Live Demo</a>
+                    <a href="#" class="w-12 h-12 bg-slate-700 rounded-xl flex items-center justify-center hover:bg-indigo-500 transition">GH</a>
+                </div>
+            </div>
+            <div class="group project-card bg-slate-800/50 backdrop-blur-md rounded-3xl p-8 border border-slate-700/50 hover:scale-105 hover:-translate-y-4 transition-all overflow-hidden cursor-pointer" data-modal="Chatbot">
+                <div class="h-48 bg-gradient-to-br from-teal-500/20 to-cyan-500/20 rounded-2xl mb-6 flex items-center justify-center group-hover:scale-110 transition-transform">
+                    <span class="text-2xl opacity-75">🤖</span>
+                </div>
+                <h3 class="text-2xl font-bold mb-3">AI Chat Interface</h3>
+                <p class="text-slate-400 mb-6">Typing animations, voice synthesis, context-aware responses.</p>
+                <div class="flex gap-3">
+                    <a href="#" class="flex-1 bg-gradient-to-r from-teal-500 to-cyan-500 text-white py-3 px-6 rounded-xl font-semibold text-center hover:scale-105 transition">Live Demo</a>
+                    <a href="#" class="w-12 h-12 bg-slate-700 rounded-xl flex items-center justify-center hover:bg-teal-500 transition">GH</a>
+                </div>
+            </div>
+            <div class="group project-card bg-slate-800/50 backdrop-blur-md rounded-3xl p-8 border border-slate-700/50 hover:scale-105 hover:-translate-y-4 transition-all overflow-hidden cursor-pointer" data-modal="Visualizer">
+                <div class="h-48 bg-gradient-to-br from-rose-500/20 to-fuchsia-500/20 rounded-2xl mb-6 flex items-center justify-center group-hover:scale-110 transition-transform">
+                    <span class="text-2xl opacity-75">📊</span>
+                </div>
+                <h3 class="text-2xl font-bold mb-3">Music Visualizer</h3>
+                <p class="text-slate-400 mb-6">Web Audio API, Three.js shaders, microphone reactive visuals.</p>
+                <div class="flex gap-3">
+                    <a href="#" class="flex-1 bg-gradient-to-r from-rose-500 to-fuchsia-500 text-white py-3 px-6 rounded-xl font-semibold text-center hover:scale-105 transition">Live Demo</a>
+                    <a href="#" class="w-12 h-12 bg-slate-700 rounded-xl flex items-center justify-center hover:bg-rose-500 transition">GH</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-32 px-6 max-w-4xl mx-auto">
+        <div class="text-center mb-24">
+            <h2 class="text-5xl font-bold bg-gradient-to-r from-white to-slate-300 bg-clip-text text-transparent mb-6">Get In Touch</h2>
+            <p class="text-xl text-slate-400">📱 <a href="https://wa.me/201014321858" target="_blank" class="hover:text-green-400 font-semibold">WhatsApp +201014321858</a> | 
+            📘 <a href="https://www.facebook.com/share/1C21XeyPiH/?mibextid=wwXIfr" target="_blank" class="hover:text-blue-400 font-semibold">Facebook</a> | 
+            💼 <a href="https://www.linkedin.com/in/mostafa-hassan-731505362/" target="_blank" class="hover:text-blue-500 font-semibold">LinkedIn</a> | 
+            📷 <a href="https://www.instagram.com/mostafa7asan_?igsh=bnZ1dG9vZ3Zhemxp&utm_source=qr" target="_blank" class="hover:text-pink-400 font-semibold">Instagram</a></p>
+        </div>
+        <form class="max-w-2xl mx-auto space-y-6" id="contact-form">
+            <div class="grid md:grid-cols-2 gap-6">
+                <input type="text" placeholder="Your Name" class="w-full p-6 bg-slate-800/50 backdrop-blur-md border border-slate-700/50 rounded-2xl focus:border-purple-400 focus:outline-none transition-all text-white" required>
+                <input type="email" placeholder="Your Email" class="w-full p-6 bg-slate-800/50 backdrop-blur-md border border-slate-700/50 rounded-2xl focus:border-purple-400 focus:outline-none transition-all text-white" required>
+            </div>
+            <textarea placeholder="Your Message" rows="6" class="w-full p-6 bg-slate-800/50 backdrop-blur-md border border-slate-700/50 rounded-2xl focus:border-purple-400 focus:outline-none transition-all text-white resize-vertical" required></textarea>
+            <button type="submit" class="w-full bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white py-6 px-12 rounded-2xl font-semibold text-xl shadow-2xl hover:shadow-purple-500/25 transition-all duration-500 transform hover:-translate-y-1">Send Message</button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 text-center border-t border-slate-800">
+        <div class="flex flex-col md:flex-row gap-6 justify-center items-center mb-4">
+            <a href="https://wa.me/201014321858" target="_blank" class="p-3 bg-slate-800/50 hover:bg-green-500/50 rounded-xl transition-all">📱 WhatsApp</a>
+            <a href="https://www.facebook.com/share/1C21XeyPiH/?mibextid=wwXIfr" target="_blank" class="p-3 bg-slate-800/50 hover:bg-blue-500/50 rounded-xl transition-all">📘 Facebook</a>
+            <a href="https://www.linkedin.com/in/mostafa-hassan-731505362/" target="_blank" class="p-3 bg-slate-800/50 hover:bg-blue-600/50 rounded-xl transition-all">💼 LinkedIn</a>
+            <a href="https://www.instagram.com/mostafa7asan_?igsh=bnZ1dG9vZ3Zhemxp&utm_source=qr" target="_blank" class="p-3 bg-slate-800/50 hover:bg-pink-500/50 rounded-xl transition-all">📷 Instagram</a>
+        </div>
+        <p>&copy; 2024 Mustafa. Built with ❤️ and cutting-edge tech.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

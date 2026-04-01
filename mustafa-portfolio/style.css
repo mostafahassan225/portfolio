@@ -1,0 +1,257 @@
+/* Custom Styles for Mustafa's Unique Portfolio */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+  color: white;
+  overflow-x: hidden;
+}
+
+body.light {
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 50%, #cbd5e1 100%);
+  color: #1e293b;
+}
+
+body.light * {
+  color: #1e293b;
+}
+
+body.light .text-white { color: #1e293b !important; }
+body.light .text-slate-300, body.light .text-slate-400, body.light .text-slate-500 { color: #475569 !important; }
+body.light .bg-slate-800\\/50, body.light .bg-slate-900\\/80 { background: rgba(255,255,255,0.1) !important; }
+body.light .border-slate-700\\/50 { border-color: rgba(0,0,0,0.1) !important; }
+body.light .text-slate-400 { color: #64748b !important; }
+body.light input, body.light textarea { background: rgba(255,255,255,0.9) !important; color: #1e293b !important; }
+body.light .bg-slate-700 { background: #e2e8f0 !important; }
+body.light footer { border-color: #e2e8f0 !important; }
+body.light .project-card { background: rgba(248,250,252,0.9) !important; }
+body.light .skill-card { background: rgba(248,250,252,0.9) !important; border-color: #e2e8f0 !important; }
+body.light .testimonial-card { background: rgba(248,250,252,0.9) !important; }
+body.light nav { background: rgba(255,255,255,0.95) !important; }
+body.light .timeline::before { background: linear-gradient(to bottom, #6366f1, #ec4899); }
+body.light .event { background: rgba(0,0,0,0.05); border-color: #e2e8f0; }
+
+body.light .text-white { color: #1e293b !important; }
+body.light .text-slate-300, body.light .text-slate-400, body.light .text-slate-500 { color: #475569 !important; }
+body.light .bg-slate-800\\/50, body.light .bg-slate-900\\/80 { background: rgba(255,255,255,0.1) !important; }
+body.light .border-slate-700\\/50 { border-color: rgba(0,0,0,0.1) !important; }
+body.light .text-slate-400 { color: #64748b !important; }
+body.light input, body.light textarea { background: rgba(255,255,255,0.9) !important; color: #1e293b !important; }
+body.light .bg-slate-700 { background: #e2e8f0 !important; }
+body.light footer { border-color: #e2e8f0 !important; }
+
+/* Glassmorphism */
+.backdrop-blur-md {
+  backdrop-filter: blur(16px);
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Hero Canvas Overlay */
+#hero-canvas {
+  z-index: 1;
+}
+
+#hero-canvas::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+              radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.3) 0%, transparent 50%),
+              radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.3) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+/* Radial Progress Bars */
+.radial-progress {
+  position: relative;
+}
+
+.radial-progress::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 80%;
+  height: 80%;
+  background: currentColor;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  animation: progressScale 1s ease-out forwards;
+}
+
+@keyframes progressScale {
+  to { transform: translate(-50%, -50%) scale(1); }
+}
+
+/* Timeline Styles */
+.timeline {
+  position: relative;
+  padding-left: 2rem;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, #8b5cf6, #ec4899);
+}
+
+.event {
+  position: relative;
+  margin-bottom: 2rem;
+  padding: 1rem 1.5rem;
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 1rem;
+  border: 1px solid rgba(255,255,255,0.2);
+  opacity: 0;
+  transform: translateX(-50px);
+  transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.event.show {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.event::before {
+  content: '';
+  position: absolute;
+  left: -2.5rem;
+  top: 1.5rem;
+  width: 1rem;
+  height: 1rem;
+  background: linear-gradient(45deg, #8b5cf6, #ec4899);
+  border-radius: 50%;
+  box-shadow: 0 0 20px rgba(139, 92, 246, 0.5);
+}
+
+/* Project Cards Hover */
+.project-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.project-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+  transition: left 0.6s;
+}
+
+.project-card:hover::before {
+  left: 100%;
+}
+
+/* Form Styles */
+input, textarea {
+  transition: all 0.3s ease;
+}
+
+input:focus, textarea:focus {
+  transform: scale(1.02);
+  box-shadow: 0 20px 40px rgba(139, 92, 246, 0.3);
+}
+
+/* Scroll Animations */
+.fade-in {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 0.8s ease;
+}
+
+.fade-in.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Mobile Menu */
+@media (max-width: 768px) {
+  .nav-menu {
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+  }
+  
+  .nav-menu.open {
+    transform: translateX(0);
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255,255,255,0.05);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(#8b5cf6, #ec4899);
+  border-radius: 4px;
+}
+
+/* Light Mode Adjustments */
+body.light ::-webkit-scrollbar-thumb {
+  background: linear-gradient(#6366f1, #ec4899);
+}
+
+/* Floating Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Particle Glow */
+.glow {
+  box-shadow: 0 0 30px rgba(139, 92, 246, 0.5);
+}
+
+.hover-glow:hover {
+  box-shadow: 0 0 50px rgba(139, 92, 246, 0.8), 0 0 100px rgba(139, 92, 246, 0.4);
+}
+
+/* Typewriter Effect */
+.typewriter {
+  overflow: hidden;
+  border-right: 3px solid #8b5cf6;
+  white-space: nowrap;
+  animation: typing 3s steps(40, end), blink-caret 0.75s step-end infinite;
+}
+
+@keyframes typing {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+@keyframes blink-caret {
+  from, to { border-color: transparent; }
+  50% { border-color: #8b5cf6; }
+}
